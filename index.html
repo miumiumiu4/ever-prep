@@ -58,6 +58,7 @@
 </main>
 <script src="config.js"></script>
 <script src="questions.js"></script>
+<script src="send.js"></script>
 <script>
 (function () {
   const qs = new URLSearchParams(location.search);
@@ -118,11 +119,11 @@
     p.set('answers', JSON.stringify(answers));
     btn.disabled = true; btn.textContent = '送信しています…'; err.hidden = true;
     try {
-      await fetch(window.RECEIVER_URL, { method: 'POST', mode: 'no-cors', body: p });
+      await window.sendToReceiver(window.RECEIVER_URL, p);
       f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     } catch (e) {
       btn.disabled = false; btn.textContent = '宿題を送る';
-      err.textContent = '送信できませんでした。通信の状態を確かめて、もう一度お試しください。'; err.hidden = false;
+      err.textContent = '送信できませんでした。お手数ですが、通信の状態を確かめて、もう一度送ってください。'; err.hidden = false;
     }
   });
 })();
